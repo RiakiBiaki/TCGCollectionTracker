@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<script>const monsters=[["Pigni", 0], ["Burpig", 1], ["Inferhog", 2], ["Blazoar", 3], ["Kidsune", 0], ["Bonfiox", 1], ["Honobi", 2], ["Kyuenbi", 3], ["Nanomite", 0], ["Decimite", 1], ["Meganite", 2], ["Giganite", 3], ["Sapoling", 0], ["Forush", 1], ["Timbro", 2], ["Mammotree", 3], ["Minstar", 0], ["Trickstar", 1], ["Princestar", 2], ["Kingstar", 3], ["Shellow", 0], ["Clamigo", 1], ["Aquariff", 2], ["Fistronk", 3], ["Wurmgle", 0], ["Pupazz", 1], ["Mothini", 2], ["Royalama", 3], ["Nocti", 0], ["Lunight", 1], ["Vampicant", 2], ["Dracunix", 3], ["Minotos", 1], ["Drilceros", 2], ["Grizzaw", 2], ["Jelicleen", 1], ["Wispo", 1], ["Mummog", 1], ["Helio", 0], ["Pixy", 1], ["Flory", 2], ["Magnoria", 3], ["Werboo", 0], ["Flami", 0], ["Angez", 1], ["Moskit", 2], ["Kyrone", 0], ["Twofrost", 1], ["Threeze", 2], ["Hydroid", 3], ["Drakon", 3], ["Bogon", 3], ["Hydron", 3], ["Raizon", 3], ["Tortugor", 2], ["Lupup", 0], ["Luphire", 1], ["Lucinder", 2], ["Lucadence", 3], ["Gupi", 0], ["Sharfin", 1], ["Gilgabass", 2], ["Jigajawr", 3], ["Batrang", 0], ["Dusko", 1], ["Wolgin", 2], ["Jacktern", 3], ["Tetron", 0], ["Raxx", 1], ["Gannon", 2], ["GigatronX", 3], ["Clawop", 0], ["Clawdos", 1], ["Clawaken", 2], ["Clawcifear", 3], ["Sunflork", 0], ["Scarlios", 1], ["Scarkgorus", 2], ["Crobib", 0], ["Crosilisk", 1], ["Crorathian", 2], ["Nimblis", 0], ["Nimboculo", 1], ["Nimbustrike", 2], ["Esmeri", 0], ["Esmerock", 1], ["Esmerdios", 2], ["Litspire", 2], ["Voltrex", 3], ["Crablox", 1], ["Clawvenger", 2], ["Flambrolly", 3], ["Lumie", 1], ["Seedant", 0], ["Budwing", 1], ["Buzzeed", 2], ["Beakai", 1], ["Talontsu", 2], ["Talonika", 2], ["Talonryu", 3], ["Kataryu", 2], ["Katengu", 3], ["Mufflin", 0], ["Muffleur", 1], ["Mufflimax", 2], ["Anguifish", 0], ["Amneshark", 1], ["Amnesilla", 2], ["Frizard", 1], ["Gekoflare", 2], ["Terradrakon", 3], ["Flamchik", 0], ["Pyropeck", 1], ["Poseia", 0], ["Posteed", 1], ["Poseigon", 2], ["Poseidrake", 3], ["Sludglop", 0], ["Sludgetox", 1], ["Toxigoop", 2], ["Toximuck", 3]]</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card atlas · TCG Card Shop Simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#182f32;font:15px/1.45 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;margin:auto;padding:30px 4%}header,nav,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:#163739;color:white;border-radius:20px;padding:26px 30px}
+h1,h2,p{margin:0}h1{font:normal 40px Georgia}h2{font-size:21px}small,.note{font-size:13px;color:#506467}header small{color:#bfdfd5}
+b{font-weight:650}button,input,select,.load{font:inherit;color:inherit;background:white;border:1px solid #cbd4ce;border-radius:9px;padding:8px 12px}button,select,.load{cursor:pointer}.load{background:#d5f798;color:#163739;font-weight:650;border:0}button:hover,.load:hover{box-shadow:0 0 0 2px #7daca5}button[aria-pressed=true]{background:#194b47;color:white}
+nav{margin:24px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:16px}
+article{background:white;border:1px solid #d9dfd9;padding:18px;border-radius:16px}article>button{width:100%;text-align:left;border:0;padding:5px 7px;display:block}
+.ring{width:62px;height:62px;display:grid;place-items:center;background:radial-gradient(white 57%,transparent 59%),conic-gradient(#198474 var(--pct),#e6eeeb 0);border-radius:100%;font-weight:bold;color:#183d39}
+.box{margin-top:8px;display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;align-items:center;padding:9px;background:#f6f8f7}
+.pack{grid-row:span 2;width:27px;height:35px;transform:skewY(-7deg);border-block:3px double #ffffff99;background:linear-gradient(125deg,#ffffff55,transparent 48%,#0002 49%),var(--c);color:white;text-align:center;font-size:19px;box-shadow:3px 2px #0002;border-radius:3px}
+.track{grid-column:2/4;background:#bdcac844;border-radius:4px;height:6px;overflow:hidden}.track i{display:block;height:100%;background:var(--c)}.sub{font-size:13px;margin:9px 6px}.tools{justify-content:flex-start;margin:14px 0}.tools input{max-width:100%}
+section{margin-top:28px}.scroll{overflow:auto;max-height:68vh;border-radius:12px;background:white}table{width:100%;border-spacing:4px;font-size:14px;text-align:center;white-space:nowrap}th{background:#e2ebe6;position:sticky;top:0;z-index:1;padding:8px 6px}td{padding:6px;border-radius:4px;background:#f2f2ef;color:#777}td:first-child,th:first-child{position:sticky;left:0;text-align:left;background:white;color:#183337;font-weight:600}th:first-child{z-index:2}th.foil{background:#ebe6fa}td.have{background:#d1efe4;color:#075649}td.have.foil{background:#e9e1fa;color:#523594}tr:hover td{outline:1px solid #738f87}.note{margin:10px 0}details{margin:24px 0;font-size:13px}summary{cursor:pointer}#error{color:#a12c12}label{display:inline-block}
+
+[hidden]{display:none!important}
+#landing{margin-top:20px;text-align:center;background:#fff;border:2px dashed #a5bbb6;border-radius:18px;padding:46px 16px}
+#landing h2{font:clamp(30px,5vw,44px) Georgia;margin:16px 0 10px}
+#landing .load{margin:24px 0 8px;background:#174f49;color:white;padding:13px 26px}
+.fan{display:flex;justify-content:center;padding:14px 0}
+.fan i{width:62px;height:86px;margin:0 -8px;border:4px solid white;box-shadow:0 3px 9px #183d3933;border-radius:8px;background:linear-gradient(140deg,#fff4,transparent 48%,#0002 49%),#387acc;color:white;font:34px/78px Georgia;transform:rotate(-17deg)}
+.fan i:last-child{background-color:#dc633d;transform:rotate(17deg)}
+.fan i:nth-child(2){background-color:#7352bd;transform:translateY(-10px);z-index:1}
+#location{margin:26px auto;max-width:680px}
+code{overflow-wrap:anywhere;user-select:all}
+#location code{display:block;padding:12px 16px;background:#e6ebe5;border-radius:8px;margin:10px 0}
+body.dragging main{outline:3px dashed #008571;outline-offset:-6px}
+#save{overflow-wrap:anywhere}header>div{min-width:0}
+@media(max-width:520px){main{padding:14px 3%}header{padding:20px}article{padding:10px}.box{font-size:13px}.tools{gap:6px}}
+</style>
+<main>
+<header><div><small>TCG CARD SHOP SIMULATOR</small><h1>Card atlas</h1><small id="save"></small></div><div><h2 id="total"></h2><small id="caption"></small></div><button class="load" id="open" hidden>Open save JSON</button><input type=file id="file" accept=".json" hidden></header>
+<p id="error" role=alert></p>
+
+<div id="landing">
+<div class="fan" aria-hidden="true"><i>?</i><i>?</i><i>?</i></div>
+<h2>Load your save</h2>
+<p>Track all 4,356 variants across Tetramon, Destiny and Ascension.<br>See which boxes hold the cards you're missing.</p>
+<button class="load" id="choose">Choose a JSON file</button>
+<p>or drop a save anywhere on this page</p>
+<p class="note">Your save stays in this browser tab. Nothing is uploaded or saved by Card Atlas.</p>
+</div>
+<div id="location">
+<h2>Find your save on Windows</h2>
+<p>Press <kbd>Win + R</kbd>, paste this folder path and press Enter.</p>
+<code>%USERPROFILE%\AppData\LocalLow\OPNeonGames\Card Shop Simulator</code>
+<p>Choose <b>savedGames_Release0.json</b> or another numbered JSON save. Check the modified date to find your latest game.</p>
+</div>
+<noscript>Enable JavaScript to read your save locally.</noscript>
+<div id="results" hidden>
+<nav><h2>Series &amp; boxes</h2><div><button id="ever">Ever collected</button> <button id="now">In binder</button></div></nav>
+<div id="overview" class="grid"></div>
+<section id="detail"><div class="line"><h2 id="title"></h2><b id="count"></b></div>
+<div class="tools">
+<select id="series" aria-label="Series"><option>Tetramon</option><option>Destiny</option><option>Ascension</option></select>
+<select id="tier" aria-label="Rarity"><option>All rarities</option><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option></select>
+<select id="finish" aria-label="Finish"><option>Both finishes</option><option>Standard</option><option>Foil</option></select>
+<input id="search" placeholder="Find a monster" aria-label="Monster name">
+<label><input type=checkbox id="gaps"> Only incomplete rows</label></div>
+<p class="note">Numbers show binder copies. ✓ previously collected, none in binder. Dash means missing in this view. Purple columns are foils.</p>
+<div class="scroll"><table id="matrix"></table></div></section>
+</div>
+<details><summary>How to load a save and read the totals</summary>
+<p>Choose savedGames_Release0.json or another JSON save in <code>%USERPROFILE%&#92;AppData&#92;LocalLow&#92;OPNeonGames&#92;Card Shop Simulator</code>. Files are read locally. Reload to clear the collection.</p>
+<p>Each of 121 monsters has six standard and six foil variants per series. Ever collected uses the game's discovery flags. In binder uses positive ungraded counts. Neither adds separate graded, shelf or deck inventories. Ghost inserts are outside these totals. Box groups show the regular source for each rarity, not a record of which packs you opened.</p>
+<p>Steam build 26358084 · SO_MonsterData · InventoryBase.cs:309–316 · CPlayerData.cs:733–752, 838–859 · ECardBorderType.cs:3–8 · CardOpeningSequence.cs:970–1053, 1114–1220 · EItemType.cs:133–134.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id), names=['Tetramon','Destiny','Ascension'], tiers=['Common','Rare','Epic','Legendary'], boxes=['Basic · Blue','Rare · Orange','Epic · Purple','Legendary · Red','Ascension · All rarities'],colors=['#3686de','#e68a17','#9360d4','#df5151','#1b9883'], borders=['Base','1st','Silver','Gold','EX','Full art'],fmt=n=>n.toLocaleString('en-US')
+let save,mode=1,request=0
+const rows=monsters.map(([name,r],i)=>({name,r,i})),cols=Array.from({length:12},(_,i)=>i)
+function stats(s,list,cc=cols){
+ let got=0,max=list.length*cc.length
+ for(const {i} of list)for(const c of cc)got+=Number(save.data[s][mode][12*i+c]>0)
+ return {got,max,pct:max?100*got/max:0,label:fmt(got)+' / '+fmt(max)}
+}
+function render(){
+ $('save').textContent=save.name+'  ·  Day '+save.day
+ $('ever').setAttribute('aria-pressed',!!mode);$('now').setAttribute('aria-pressed',!mode)
+ let total=0,copies=0
+ $('overview').innerHTML=names.map((name,s)=>{
+ let all=stats(s,rows),n=save.data[s][0].reduce((a,b)=>a+b,0)
+ total+=all.got;copies+=n
+ function box(r,x){return `<button class="box" style="--c:${colors[r]}" onclick="pick(${s},${r===4?-1:r})"><span class="pack">✦</span><b>${boxes[r]}</b><span>${x.label}</span><span class="track"><i style="width:${x.pct}%"></i></span></button>`}
+ return `<article><button onclick="pick(${s},-1)" class="line"><div><h2>${name} ↘</h2>${all.label} · ${fmt(n)} copies</div><span class="ring" style="--pct:${all.pct}%">${all.pct.toFixed(1)}%</span></button>`+(s===2?box(4,all):'')+tiers.map((t,r)=>{
+ let x=stats(s,rows.filter(m=>m.r===r))
+ return s===2?`<button class="line sub" onclick="pick(2,${r})"><b>${t}</b>${x.label}</button>`:box(r,x)
+ }).join('')+'</article>'
+ }).join('')
+ $('total').textContent=fmt(total)+' / 4,356 variants'
+ $('caption').textContent=fmt(4356-total)+' missing · '+fmt(copies)+' binder copies'
+ detail()
+}
+function pick(s,r){
+ $('series').selectedIndex=s;$('tier').selectedIndex=r+1;$('finish').selectedIndex=0;$('search').value='';$('gaps').checked=false
+ detail();$('detail').scrollIntoView()
+}
+function detail(){
+ let s=$('series').selectedIndex,r=$('tier').selectedIndex-1,f=$('finish').selectedIndex,q=$('search').value.trim().toLowerCase()
+ let cc=cols.filter(c=>!f||(c<6?1:2)===f)
+ let list=rows.filter(m=>(r<0||m.r===r)&&m.name.toLowerCase().includes(q)&&(!$('gaps').checked||stats(s,[m],cc).got<cc.length))
+ let x=stats(s,list,cc)
+ $('title').textContent=names[s]+' / '+(r<0?'All cards':s===2?tiers[r]:boxes[r])
+ $('count').textContent=x.label+' shown · '+fmt(x.max-x.got)+' missing'
+ $('matrix').innerHTML='<thead><tr><th>Monster</th><th>Rarity</th>'+cc.map(c=>'<th class='+ (c>=6?'foil':'standard') +'>'+(c>=6?'Foil<br>':'')+borders[c%6]+'</th>').join('')+'</tr></thead><tbody>'+list.map(({i,name,r})=>`<tr><td>${name}</td><td>${tiers[r]}</td>`+cc.map(c=>{
+ let k=i*12+c,v=save.data[s][0][k],ok=save.data[s][mode][k]>0
+ return `<td class="${c>=6?'foil ':''}${ok?'have':''}" title="${name} · ${borders[c%6]}${c>=6?' foil':''}">${v||(ok?'✓':'–')}</td>`
+ }).join('')+'</tr>').join('')+'</tbody>'
+ $('matrix').parentElement.scrollTop=0
+}
+$('now').onclick=()=>{mode=0;render()};$('ever').onclick=()=>{mode=1;render()}
+for(let id of ['series','tier','finish','search','gaps'])$(id).oninput=detail
+$('open').onclick=()=>$('file').click()
+$('choose').onclick=$('open').onclick
+$('file').onchange=e=>{
+ const file=e.target.files[0]
+ e.target.value=''
+ if(file)return loadSave(file)
+}
+document.ondragover=e=>{
+ e.preventDefault()
+ document.body.classList.add('dragging')
+}
+document.ondragleave=e=>{if(!e.relatedTarget)document.body.classList.remove('dragging')}
+document.ondrop=e=>{
+ e.preventDefault()
+ document.body.classList.remove('dragging')
+ if(e.dataTransfer.files.length===1)return loadSave(e.dataTransfer.files[0])
+ $('error').textContent='Drop one JSON save at a time.'
+}
+async function loadSave(file){
+ const id=++request
+ $('error').textContent='Reading save?'
+ try{
+ let a=JSON.parse(await file.text())
+ if(id!==request)return
+ if(!Number.isSafeInteger(a.m_CurrentDay))throw Error()
+ let data=['','Destiny','Ascension'].map(k=>['m_CardCollectedList','m_IsCardCollectedList'].map((key,j)=>{
+ let v=a[key+k]
+ if(!Array.isArray(v)||v.length<1452||v.slice(1452).some(Boolean)||!v.every(x=>j?typeof x==='boolean':Number.isSafeInteger(x)&&x>=0))throw Error()
+ return v.slice(0,1452)
+ }))
+ save={data,day:a.m_CurrentDay,name:file.name}
+ }catch{
+  if(id===request)$('error').textContent='Choose a compatible savedGames_Release JSON file.'+(save?' Your previous collection is still shown.':'')
+  return
+ }
+ $('error').textContent=''
+ $('landing').hidden=$('location').hidden=true
+ $('results').hidden=$('open').hidden=false
+ render()
+}
+</script>
+</html>
