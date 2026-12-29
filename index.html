@@ -17,7 +17,7 @@ article{background:white;border:1px solid #d9dfd9;padding:18px;border-radius:16p
 .ring{width:62px;height:62px;display:grid;place-items:center;background:radial-gradient(white 57%,transparent 59%),conic-gradient(#198474 var(--pct),#e6eeeb 0);border-radius:100%;font-weight:bold;color:#183d39}
 .box{margin-top:8px;display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;align-items:center;padding:9px;background:#f6f8f7}
 .pack{grid-row:span 2;width:27px;height:35px;transform:skewY(-7deg);border-block:3px double #ffffff99;background:linear-gradient(125deg,#ffffff55,transparent 48%,#0002 49%),var(--c);color:white;text-align:center;font-size:19px;box-shadow:3px 2px #0002;border-radius:3px}
-.track{grid-column:2/4;background:#bdcac844;border-radius:4px;height:6px;overflow:hidden}.track i{display:block;height:100%;background:var(--c)}.sub{font-size:13px;margin:9px 6px}.tools{justify-content:flex-start;margin:14px 0}.tools input{max-width:100%}
+.track{display:block;grid-column:2/4;background:#bdcac844;border-radius:4px;height:6px;overflow:hidden}.track i{display:block;height:100%;background:var(--c)}.tools{justify-content:flex-start;margin:14px 0}.tools input{max-width:100%}
 section{margin-top:28px}.scroll{overflow:auto;max-height:68vh;border-radius:12px;background:white}table{width:100%;border-spacing:4px;font-size:14px;text-align:center;white-space:nowrap}th{background:#e2ebe6;position:sticky;top:0;z-index:1;padding:8px 6px}td{padding:6px;border-radius:4px;background:#f2f2ef;color:#777}td:first-child,th:first-child{position:sticky;left:0;text-align:left;background:white;color:#183337;font-weight:600}th:first-child{z-index:2}th.foil{background:#ebe6fa}td.have{background:#d1efe4;color:#075649}td.have.foil{background:#e9e1fa;color:#523594}tr:hover td{outline:1px solid #738f87}.note{margin:10px 0}details{margin:24px 0;font-size:13px}summary{cursor:pointer}#error{color:#a12c12}label{display:inline-block}
 
 [hidden]{display:none!important}
@@ -74,6 +74,20 @@ progress{width:100%;height:10px;accent-color:#198474}
 #daily th:first-child{position:sticky;left:0}
 #daily .loss{color:#9a3720;background:#fbe6de}
 @media(max-width:690px){.tabs,.metrics{grid-template-columns:repeat(2,1fr)}.tabs button{padding:10px 4px;font-size:14px}}
+#overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+#overview article{min-width:0}
+#overview .sub,#overview .ghostCount{padding:7px 9px;border-radius:8px;margin-top:8px;font-size:14px;background:#f6f8f7}
+#overview .ghostCount{background:#f3f1fa;--c:#8060be}
+#overview .sub .track,#overview .ghostCount .track{margin-top:5px}
+#shop #decorationTitle{margin-bottom:12px}
+@media(min-width:1180px){
+ #overview{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ #overview article{padding:12px}
+ #overview .box{font-size:13px;grid-template-columns:26px 1fr auto;gap:4px 8px;padding:8px}
+ #overview article>button.line{font-size:13px;padding:5px 0}
+ #overview .ring{width:54px;height:54px}
+}
+@media(max-width:690px){#overview{grid-template-columns:1fr}}
 </style>
 <main>
 <header><div><small>TCG CARD SHOP SIMULATOR</small><h1>Collection Tracker</h1><small id="save"></small></div><div id="collectionTotals"><h2 id="total"></h2><small id="caption"></small></div><button class="load" id="open" hidden>Open save JSON</button><input type=file id="file" accept=".json" hidden></header>
@@ -82,7 +96,7 @@ progress{width:100%;height:10px;accent-color:#198474}
 <div id="landing">
 <div class="fan" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i></div>
 <h2>Load your save</h2>
-<p>Track all 4,356 variants across Tetramon, Destiny and Ascension.<br>Explore your shop, achievements and daily reports.</p>
+<p>Track all 4,460 variants across Tetramon, Destiny, Ascension and Ghost.<br>Explore your shop, achievements and daily reports.</p>
 <button class="load" id="choose">Choose a JSON file</button>
 <p>or drop a save anywhere on this page</p>
 <p class="note">Your save stays in this browser tab. Nothing is uploaded or saved by TCG Collection Tracker.</p>
@@ -102,13 +116,12 @@ progress{width:100%;height:10px;accent-color:#198474}
 <button role="tab" id="historyTab" aria-controls="historyPanel" aria-selected="false" tabindex="-1">Shop History</button>
 </div>
 <div id="collectionPanel" role="tabpanel" aria-labelledby="collectionTab">
-<nav><h2>Series &amp; boxes</h2><div><button id="ever">Ever collected</button> <button id="now">In binder</button></div></nav>
+<nav><h2>Series &amp; boxes</h2><div><button id="now">In binder</button> <button id="ever">Ever collected</button></div></nav>
 <div id="overview" class="grid"></div>
 <section id="detail"><div class="line"><h2 id="title"></h2><b id="count"></b></div>
 <div class="tools">
-<select id="series" aria-label="Series"><option>Tetramon</option><option>Destiny</option><option>Ascension</option></select>
+<select id="series" aria-label="Series"><option>Tetramon</option><option>Destiny</option><option>Ascension</option><option id="ghostOption">Ghost</option></select>
 <select id="tier" aria-label="Rarity"><option>All rarities</option><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option></select>
-<select id="finish" aria-label="Finish"><option>Both finishes</option><option>Standard</option><option>Foil</option></select>
 <input id="search" placeholder="Find a monster" aria-label="Monster name">
 <label><input type=checkbox id="gaps"> Only incomplete rows</label></div>
 <p class="note">Numbers show binder copies. ✓ previously collected, none in binder. Dash means missing in this view. Purple columns are foils.</p>
@@ -139,12 +152,12 @@ progress{width:100%;height:10px;accent-color:#198474}
 <details><summary>How to load a save and read the totals</summary>
 <p>Paste this path into the file picker's address bar and press Enter. Choose a numbered JSON save. Reload the page to clear the collection.</p>
 <button class="copyPath" id="copyHelpFolder"><code id="helpFolder"></code><span id="helpFolderStatus" role="status">Copy path</span></button>
-<p>Each of 121 monsters has six standard and six foil variants per series. Ever collected uses the game's discovery flags. In binder uses positive ungraded counts. Neither adds separate graded, shelf or deck inventories. Ghost inserts are outside these totals. Box groups show the regular source for each rarity, not a record of which packs you opened.</p>
+<p>Tetramon, Destiny and Ascension each have 121 monsters with six standard and six foil variants. Ghost has 26 monsters in white and black, each with a foil version. Ever collected uses the game's discovery flags. In binder counts ungraded copies. Neither adds separate graded, shelf or deck inventories. Box groups show where cards can drop.</p>
 <p>Steam build 26358084 · SO_MonsterData · InventoryBase.cs:309–316 · CPlayerData.cs:733–752, 838–859 · ECardBorderType.cs:3–8 · CardOpeningSequence.cs:970–1053, 1114–1220 · EItemType.cs:133–134.</p></details>
 </main>
 <script>
-const $=id=>document.getElementById(id), names=['Tetramon','Destiny','Ascension'], tiers=['Common','Rare','Epic','Legendary'], boxes=['Basic · Blue','Rare · Orange','Epic · Purple','Legendary · Red','Ascension · All rarities'],colors=['#3686de','#e68a17','#9360d4','#df5151','#1b9883'], borders=['Base','1st','Silver','Gold','EX','Full art'],fmt=n=>n.toLocaleString('en-US')
-let save,mode=1,request=0
+const $=id=>document.getElementById(id), names=['Tetramon','Destiny','Ascension','Ghost'], tiers=['Common','Rare','Epic','Legendary'], boxes=['Basic · Blue','Rare · Orange','Epic · Purple','Legendary · Red','Ascension · All rarities'],colors=['#3686de','#e68a17','#9360d4','#df5151','#1b9883'], borders=['Base','1st','Silver','Gold','EX','Full art'],fmt=n=>n.toLocaleString('en-US')
+let save,mode=0,request=0
 const tabs=['collection','shop','achievements','history']
 function selectTab(index,focus=false){
  tabs.forEach((id,i)=>{
@@ -164,48 +177,65 @@ tabs.forEach((id,i)=>{
   if(Number.isInteger(target)){e.preventDefault();selectTab(target,true)}
  }
 })
-const rows=monsters.map(([name,r],i)=>({name,r,i})),cols=Array.from({length:12},(_,i)=>i)
-function stats(s,list,cc=cols){
- let got=0,max=list.length*cc.length
- for(const {i} of list)for(const c of cc)got+=Number(save.data[s][mode][12*i+c]>0)
+const ghostOrder=[4,8,12,16,20,24,28,32,42,50,51,52,53,54,59,63,67,71,75,102,89,92,100,111,117,121]
+const ghostRows=ghostOrder.map((id,i)=>({name:monsters[id-1][0],i}))
+const ghostLabels=['White','Black','White foil','Black foil']
+const rows=monsters.map(([name,r],i)=>({name,r,i}))
+function stats(s,list){
+ const width=s===3?4:12
+ let got=0,max=list.length*width
+ for(const {i} of list)for(let c=0;c<width;c++)got+=Number(save.data[s][mode][width*i+c]>0)
  return {got,max,pct:max?100*got/max:0,label:fmt(got)+' / '+fmt(max)}
+}
+function track(pct){
+ return `<span class="track" aria-hidden="true"><i style="width:${pct}%"></i></span>`
 }
 function render(){
  $('save').textContent=save.name+'  ·  Day '+save.day
  $('ever').setAttribute('aria-pressed',!!mode);$('now').setAttribute('aria-pressed',!mode)
- let total=0,copies=0
+ let total=0,copies=0,maximum=0
+ $('ghostOption').disabled=!save.data[3]
+ if(!save.data[3]&&$('series').selectedIndex===3)$('series').selectedIndex=0
  $('overview').innerHTML=names.map((name,s)=>{
- let all=stats(s,rows),n=save.data[s][0].reduce((a,b)=>a+b,0)
- total+=all.got;copies+=n
- function box(r,x){return `<button class="box" style="--c:${colors[r]}" onclick="pick(${s},${r===4?-1:r})"><span class="pack">✦</span><b>${boxes[r]}</b><span>${x.label}</span><span class="track"><i style="width:${x.pct}%"></i></span></button>`}
- return `<article><button onclick="pick(${s},-1)" class="line"><div><h2>${name} ↘</h2>${all.label} · ${fmt(n)} copies</div><span class="ring" style="--pct:${all.pct}%">${all.pct.toFixed(1)}%</span></button>`+(s===2?box(4,all):'')+tiers.map((t,r)=>{
+ if(!save.data[s])return '<article><h2>Ghost</h2><p class="note">Ghost data unavailable. Totals cover the other three series.</p></article>'
+ let all=stats(s,s===3?ghostRows:rows),n=save.data[s][0].reduce((a,b)=>a+b,0)
+ total+=all.got;copies+=n;maximum+=all.max
+ function box(r,x){return `<button class="box" style="--c:${colors[r]}" onclick="pick(${s},${r===4?-1:r})"><span class="pack">✦</span><b>${boxes[r]}</b><span>${x.label}</span>${track(x.pct)}</button>`}
+ const heading=`<article><button onclick="pick(${s},-1)" class="line"><div><h2>${name} ↘</h2>${all.label} · ${fmt(n)} copies</div><span class="ring" style="--pct:${all.pct}%">${all.pct.toFixed(1)}%</span></button>`
+ if(s===3)return heading+ghostLabels.map((label,c)=>{
+  const got=ghostRows.filter(({i})=>save.data[3][mode][4*i+c]>0).length
+  return `<div class="ghostCount"><div class="line"><b>${label}</b><span>${got} / ${ghostRows.length}</span></div>${track(100*got/ghostRows.length)}</div>`
+ }).join('')+'<p class="note">Rare inserts in Tetramon, Destiny and Ascension packs.</p></article>'
+ return heading+(s===2?box(4,all):'')+tiers.map((t,r)=>{
  let x=stats(s,rows.filter(m=>m.r===r))
- return s===2?`<button class="line sub" onclick="pick(2,${r})"><b>${t}</b>${x.label}</button>`:box(r,x)
+ return s===2?`<button class="sub" style="--c:${colors[r]}" onclick="pick(2,${r})"><span class="line"><b>${t}</b>${x.label}</span>${track(x.pct)}</button>`:box(r,x)
  }).join('')+'</article>'
  }).join('')
- $('total').textContent=fmt(total)+' / 4,356 variants'
- $('caption').textContent=fmt(4356-total)+' missing · '+fmt(copies)+' binder copies'
+ $('total').textContent=fmt(total)+' / '+fmt(maximum)+' variants'
+ $('caption').textContent=fmt(maximum-total)+' missing · '+fmt(copies)+' binder copies'
  detail()
 }
 function pick(s,r){
- $('series').selectedIndex=s;$('tier').selectedIndex=r+1;$('finish').selectedIndex=0;$('search').value='';$('gaps').checked=false
+ $('series').selectedIndex=s;$('tier').selectedIndex=r+1;$('search').value='';$('gaps').checked=false
  detail();$('detail').scrollIntoView()
 }
 function detail(){
- let s=$('series').selectedIndex,r=$('tier').selectedIndex-1,f=$('finish').selectedIndex,q=$('search').value.trim().toLowerCase()
- let cc=cols.filter(c=>!f||(c<6?1:2)===f)
- let list=rows.filter(m=>(r<0||m.r===r)&&m.name.toLowerCase().includes(q)&&(!$('gaps').checked||stats(s,[m],cc).got<cc.length))
- let x=stats(s,list,cc)
+ const s=$('series').selectedIndex,ghost=s===3,r=ghost?-1:$('tier').selectedIndex-1,q=$('search').value.trim().toLowerCase()
+ $('tier').hidden=ghost
+ const labels=ghost?ghostLabels:[...borders,...borders.map(b=>b+' foil')]
+ let list=(ghost?ghostRows:rows).filter(m=>(r<0||m.r===r)&&m.name.toLowerCase().includes(q)&&(!$('gaps').checked||stats(s,[m]).got<labels.length))
+ let x=stats(s,list)
  $('title').textContent=names[s]+' / '+(r<0?'All cards':s===2?tiers[r]:boxes[r])
  $('count').textContent=x.label+' shown · '+fmt(x.max-x.got)+' missing'
- $('matrix').innerHTML='<thead><tr><th>Monster</th><th>Rarity</th>'+cc.map(c=>'<th class='+ (c>=6?'foil':'standard') +'>'+(c>=6?'Foil<br>':'')+borders[c%6]+'</th>').join('')+'</tr></thead><tbody>'+list.map(({i,name,r})=>`<tr><td>${name}</td><td>${tiers[r]}</td>`+cc.map(c=>{
- let k=i*12+c,v=save.data[s][0][k],ok=save.data[s][mode][k]>0
- return `<td class="${c>=6?'foil ':''}${ok?'have':''}" title="${name} · ${borders[c%6]}${c>=6?' foil':''}">${v||(ok?'✓':'–')}</td>`
+ const headers=labels.map((label,c)=>'<th class='+(c>=labels.length/2?'foil':'standard')+'>'+(ghost?label:(c>=6?'Foil<br>':'')+borders[c%6])+'</th>')
+ $('matrix').innerHTML='<thead><tr><th>Monster</th>'+(ghost?'':'<th>Rarity</th>')+headers.join('')+'</tr></thead><tbody>'+list.map(({i,name,r})=>`<tr><td>${name}</td>`+(ghost?'':'<td>'+tiers[r]+'</td>')+labels.map((label,c)=>{
+ let k=i*labels.length+c,v=save.data[s][0][k],ok=save.data[s][mode][k]>0
+ return `<td class="${c>=labels.length/2?'foil ':''}${ok?'have':''}" title="${name} · ${label}">${v||(ok?'✓':'–')}</td>`
  }).join('')+'</tr>').join('')+'</tbody>'
  $('matrix').parentElement.scrollTop=0
 }
 $('now').onclick=()=>{mode=0;render()};$('ever').onclick=()=>{mode=1;render()}
-for(let id of ['series','tier','finish','search','gaps'])$(id).oninput=detail
+for(let id of ['series','tier','search','gaps'])$(id).oninput=detail
 $('open').onclick=()=>$('file').click()
 $('choose').onclick=$('open').onclick
 $('helpFolder').textContent=$('folder').textContent
@@ -362,7 +392,6 @@ const decorPrices=[0,...repeatPrice(15,150),...repeatPrice(8,300),...repeatPrice
  2500,10000,7500,1200,1000,1000,2500,6500,6000,4500,20000,20000,20000,20000,750,
  3000,5000,1500,1500,...repeatPrice(21,100),...repeatPrice(55,300),150]
 const displayWeights={24:.25,25:.25,26:.25,40:.25,41:.25,42:.25,43:.25,44:.35,45:.5,46:.2,47:.25}
-const ghostOrder=[4,8,12,16,20,24,28,32,42,50,51,52,53,54,59,63,67,71,75,102,89,92,100,111,117,121]
 function roundEven(x){
  const floor=Math.floor(x)
  return x-floor===.5?floor+floor%2:Math.round(x)
@@ -400,11 +429,10 @@ function shopOverview(a){
  const info=`<article class="stats">${row('Shop level',fmt(level+1))}
  ${row('Cash',money(a.m_CoinAmountDouble))}${row('Customer rating',rating)}
  ${row('Shop expansions',fmt(rooms))}${row('Warehouse expansions',valid(warehouse)?fmt(warehouse):'—')}
- ${row('Base arrival interval',Math.max(4,8-.05*(level+rooms)).toFixed(2)+' s')}</article>`
+ </article>`
  function decoration(content){
   return info+`<section aria-labelledby="decorationTitle">
   <h3 id="decorationTitle">Decoration</h3>
-  <p class="note">The game rounds total decoration points to the nearest whole number, adding up to 20 customer slots.</p>
   <div class="grid">${content}</div></section>`
  }
  const decor=a.m_DecoObjectSaveDataList, displays=a.m_CardShelfSaveDataList
@@ -449,7 +477,7 @@ function shopOverview(a){
  <p>${help}</p></details>`
  const breakdown=`<article><details class="point total">
  <summary><h4>Decoration points <span class="help" aria-hidden="true">?</span></h4></summary>
- <p>Decoration points increase customer capacity, the number of customers who can visit at once. The game adds up all four rows, rounds to the nearest whole number and adds that many slots to your base capacity, up to 20 extra slots.</p>
+ <p>Decoration points increase customer capacity by up to 20 slots.</p>
  </details>
  ${point('Placed décor · '+fmt(placed.length),'+'+quantity+' / 5',
   'Every 20 decorations placed in the shop earn 1 point. The bonus reaches its maximum of 5 points at 100 items.')}
@@ -461,11 +489,14 @@ function shopOverview(a){
   'Each display earns 0.2 to 0.5 points per $50,000 of market value, depending on the case. Cards for sale are excluded.<span class="warning"><strong>Potential game bug.</strong> Each case counts its own cards and those in earlier cases in save order. This can count the same cards more than once. TCG Collection Tracker follows the game’s calculation.</span>')}
  </article>`
  if(!known)return decoration(breakdown+'Missing display prices. Capacity unavailable.')
- return decoration(breakdown+`<article><h4>Customer capacity</h4>
+ return decoration(breakdown+`<article><details class="point total">
+ <summary><h4>Customer capacity <span class="help" aria-hidden="true">?</span></h4></summary>
+ <p>How many customers your shop can hold at a time. Players at tables don’t count. Shop size, level and decorations affect this limit.</p>
+ </details>
  <div class="capacity">${base+bonus} customers</div>
  ${row('Base capacity',base)}${row('Decoration bonus','+'+bonus+' / 20')}
  <progress aria-label="Decoration points" max="20" value="${Math.min(20,points)}"></progress>
- <p class="note">${points.toFixed(3)} points before rounding. ${bonus===20?'Maximum bonus reached.':'Aim above '+(bonus+.5).toFixed(1)+' points for another customer.'}</p></article>`)
+ <p class="note">${points.toFixed(3)} points before rounding.${bonus===20?' Maximum bonus reached.':''}</p></article>`)
 }
 // EndOfDayReportScreen.cs:59,75–115. Only closed reports are archived.
 const metrics=['Customers','Revenue','Profit','Packs opened']
@@ -526,11 +557,21 @@ function renderHistory(){
 $('range').onchange=renderHistory
 function collectionData(a){
  if(!Number.isSafeInteger(a.m_CurrentDay)||a.m_CurrentDay<0)throw Error()
- return ['','Destiny','Ascension'].map(k=>['m_CardCollectedList','m_IsCardCollectedList'].map((key,j)=>{
+ const read=(k,size)=>['m_CardCollectedList','m_IsCardCollectedList'].map((key,j)=>{
   const v=a[key+k]
-  if(!Array.isArray(v)||v.length<1452||v.slice(1452).some(Boolean)||!v.every(x=>j?typeof x==='boolean':Number.isSafeInteger(x)&&x>=0))throw Error()
-  return v.slice(0,1452)
- }))
+  if(!Array.isArray(v)||v.length<size||v.slice(size).some(Boolean)||!v.every(x=>j?typeof x==='boolean':Number.isSafeInteger(x)&&x>=0))throw Error()
+  return v.slice(0,size)
+ })
+ const data=['','Destiny','Ascension'].map(k=>read(k,1452))
+ const size=ghostRows.length*2
+ try{
+  const white=read('Ghost',size),black=read('GhostBlack',size)
+  data.push(white.map((w,j)=>ghostRows.flatMap(({i})=>{
+   const k=i*2
+   return [w[k],black[j][k],w[k+1],black[j][k+1]]
+  })))
+ }catch{data.push(null)}
+ return data
 }
 async function loadSave(file){
  const id=++request
