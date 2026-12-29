@@ -4,7 +4,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <script>const monsters=[["Pigni", 0], ["Burpig", 1], ["Inferhog", 2], ["Blazoar", 3], ["Kidsune", 0], ["Bonfiox", 1], ["Honobi", 2], ["Kyuenbi", 3], ["Nanomite", 0], ["Decimite", 1], ["Meganite", 2], ["Giganite", 3], ["Sapoling", 0], ["Forush", 1], ["Timbro", 2], ["Mammotree", 3], ["Minstar", 0], ["Trickstar", 1], ["Princestar", 2], ["Kingstar", 3], ["Shellow", 0], ["Clamigo", 1], ["Aquariff", 2], ["Fistronk", 3], ["Wurmgle", 0], ["Pupazz", 1], ["Mothini", 2], ["Royalama", 3], ["Nocti", 0], ["Lunight", 1], ["Vampicant", 2], ["Dracunix", 3], ["Minotos", 1], ["Drilceros", 2], ["Grizzaw", 2], ["Jelicleen", 1], ["Wispo", 1], ["Mummog", 1], ["Helio", 0], ["Pixy", 1], ["Flory", 2], ["Magnoria", 3], ["Werboo", 0], ["Flami", 0], ["Angez", 1], ["Moskit", 2], ["Kyrone", 0], ["Twofrost", 1], ["Threeze", 2], ["Hydroid", 3], ["Drakon", 3], ["Bogon", 3], ["Hydron", 3], ["Raizon", 3], ["Tortugor", 2], ["Lupup", 0], ["Luphire", 1], ["Lucinder", 2], ["Lucadence", 3], ["Gupi", 0], ["Sharfin", 1], ["Gilgabass", 2], ["Jigajawr", 3], ["Batrang", 0], ["Dusko", 1], ["Wolgin", 2], ["Jacktern", 3], ["Tetron", 0], ["Raxx", 1], ["Gannon", 2], ["GigatronX", 3], ["Clawop", 0], ["Clawdos", 1], ["Clawaken", 2], ["Clawcifear", 3], ["Sunflork", 0], ["Scarlios", 1], ["Scarkgorus", 2], ["Crobib", 0], ["Crosilisk", 1], ["Crorathian", 2], ["Nimblis", 0], ["Nimboculo", 1], ["Nimbustrike", 2], ["Esmeri", 0], ["Esmerock", 1], ["Esmerdios", 2], ["Litspire", 2], ["Voltrex", 3], ["Crablox", 1], ["Clawvenger", 2], ["Flambrolly", 3], ["Lumie", 1], ["Seedant", 0], ["Budwing", 1], ["Buzzeed", 2], ["Beakai", 1], ["Talontsu", 2], ["Talonika", 2], ["Talonryu", 3], ["Kataryu", 2], ["Katengu", 3], ["Mufflin", 0], ["Muffleur", 1], ["Mufflimax", 2], ["Anguifish", 0], ["Amneshark", 1], ["Amnesilla", 2], ["Frizard", 1], ["Gekoflare", 2], ["Terradrakon", 3], ["Flamchik", 0], ["Pyropeck", 1], ["Poseia", 0], ["Posteed", 1], ["Poseigon", 2], ["Poseidrake", 3], ["Sludglop", 0], ["Sludgetox", 1], ["Toxigoop", 2], ["Toximuck", 3]]</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Card Atlas · TCG Card Shop Simulator</title>
+<title>TCG Card Shop Simulator &ndash; Collection Tracker &amp; Save Analyzer</title>
+<meta name="description" content="Track your TCG Card Shop Simulator collection, missing cards, achievements, decoration bonuses and shop history. Open a JSON save locally in your browser.">
+<link rel="canonical" href="https://riakibiaki.github.io/TCGCollectionTracker/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#182f32;font:15px/1.45 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:1220px;margin:auto;padding:30px 4%}header,nav,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:#163739;color:white;border-radius:20px;padding:26px 30px}
@@ -74,7 +76,7 @@ progress{width:100%;height:10px;accent-color:#198474}
 @media(max-width:690px){.tabs,.metrics{grid-template-columns:repeat(2,1fr)}.tabs button{padding:10px 4px;font-size:14px}}
 </style>
 <main>
-<header><div><small>TCG CARD SHOP SIMULATOR</small><h1>Card Atlas</h1><small id="save"></small></div><div id="collectionTotals"><h2 id="total"></h2><small id="caption"></small></div><button class="load" id="open" hidden>Open save JSON</button><input type=file id="file" accept=".json" hidden></header>
+<header><div><small>TCG CARD SHOP SIMULATOR</small><h1>TCG Collection Tracker</h1><small id="save"></small></div><div id="collectionTotals"><h2 id="total"></h2><small id="caption"></small></div><button class="load" id="open" hidden>Open save JSON</button><input type=file id="file" accept=".json" hidden></header>
 <p id="error" role=alert></p>
 
 <div id="landing">
@@ -83,7 +85,7 @@ progress{width:100%;height:10px;accent-color:#198474}
 <p>Track all 4,356 variants across Tetramon, Destiny and Ascension.<br>Explore your shop, achievements and daily reports.</p>
 <button class="load" id="choose">Choose a JSON file</button>
 <p>or drop a save anywhere on this page</p>
-<p class="note">Your save stays in this browser tab. Nothing is uploaded or saved by Card Atlas.</p>
+<p class="note">Your save stays in this browser tab. Nothing is uploaded or saved by TCG Collection Tracker.</p>
 </div>
 <div id="location">
 <h2>Find your save on Windows</h2>
@@ -118,7 +120,7 @@ progress{width:100%;height:10px;accent-color:#198474}
 </section>
 <section id="achievementsPanel" role="tabpanel" aria-labelledby="achievementsTab" tabindex="0" hidden>
 <div class="line"><h2 id="achievementTitle">Unearned achievements</h2><b id="achievementCount"></b></div>
-<p class="scope"><b>This save only.</b> Card Atlas reads unlocks and counters from the loaded file. If you made 500 manual checkouts here and 600 in another save, this tracker shows 500 of 1,000. Your Steam achievements may differ.</p>
+<p class="scope"><b>This save only.</b> TCG Collection Tracker reads unlocks and counters from the loaded file. If you made 500 manual checkouts here and 600 in another save, this tracker shows 500 of 1,000. Your Steam achievements may differ.</p>
 <div class="grid" id="goals"></div>
 </section>
 <section id="historyPanel" role="tabpanel" aria-labelledby="historyTab" hidden>
@@ -456,7 +458,7 @@ function shopOverview(a){
  ${point('Shelves and tables',plus(fixed),
   'You earn 1 point per circular Tetramon shelf and 0.2 per black or white play table. Standard shelves and tables earn none.')}
  ${point('Displays · '+money(market),known?plus(displayBonus):'—',
-  'Each display earns 0.2 to 0.5 points per $50,000 of market value, depending on the case. Cards for sale are excluded.<span class="warning"><strong>Potential game bug.</strong> Each case counts its own cards and those in earlier cases in save order. This can count the same cards more than once. Card Atlas follows the game’s calculation.</span>')}
+  'Each display earns 0.2 to 0.5 points per $50,000 of market value, depending on the case. Cards for sale are excluded.<span class="warning"><strong>Potential game bug.</strong> Each case counts its own cards and those in earlier cases in save order. This can count the same cards more than once. TCG Collection Tracker follows the game’s calculation.</span>')}
  </article>`
  if(!known)return decoration(breakdown+'Missing display prices. Capacity unavailable.')
  return decoration(breakdown+`<article><h4>Customer capacity</h4>
