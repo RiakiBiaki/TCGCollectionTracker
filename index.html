@@ -53,15 +53,34 @@ body.dragging main{outline:3px dashed #008571;outline-offset:-6px}
 #shop progress{margin-top:10px}
 #goals .line{margin-top:auto;padding-top:8px}
 progress{width:100%;height:10px;accent-color:#198474}
+.tabs,.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.tabs{background:#e3e8df;border-radius:14px;padding:5px}
+.tabs button{border:0;color:#365756;background:none;font-weight:600}
+.tabs [aria-selected=true]{background:#194b47;color:white}
+.tabs button:focus-visible,.metrics button:focus-visible{outline:3px solid #449782;outline-offset:2px}
+.scope{background:#e6eee5;padding:12px 16px;border-left:4px solid #198474;border-radius:6px;margin:14px 0}
+.metrics button{text-align:left;padding:14px;min-width:0;overflow-wrap:anywhere}
+.metrics b{display:block;font-size:clamp(17px,2vw,24px)}
+#chart{padding-top:8px}
+.barRow{display:grid;grid-template-columns:65px 1fr minmax(92px,auto);align-items:center;gap:10px;font-size:13px;margin:7px 0}
+.barRow b{text-align:right}
+.barRow i{display:block;height:14px;border-radius:4px}
+.barRow div{background:#f1f4ee;border-radius:4px}
+#daily{max-height:none;margin:16px 0}
+#daily td{color:#284c4d;text-align:right;padding:9px}
+#daily th{position:static;padding:9px}
+#daily th:first-child{position:sticky;left:0}
+#daily .loss{color:#9a3720;background:#fbe6de}
+@media(max-width:690px){.tabs,.metrics{grid-template-columns:repeat(2,1fr)}.tabs button{padding:10px 4px;font-size:14px}}
 </style>
 <main>
-<header><div><small>TCG CARD SHOP SIMULATOR</small><h1>Card Atlas</h1><small id="save"></small></div><div><h2 id="total"></h2><small id="caption"></small></div><button class="load" id="open" hidden>Open save JSON</button><input type=file id="file" accept=".json" hidden></header>
+<header><div><small>TCG CARD SHOP SIMULATOR</small><h1>Card Atlas</h1><small id="save"></small></div><div id="collectionTotals"><h2 id="total"></h2><small id="caption"></small></div><button class="load" id="open" hidden>Open save JSON</button><input type=file id="file" accept=".json" hidden></header>
 <p id="error" role=alert></p>
 
 <div id="landing">
 <div class="fan" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i></div>
 <h2>Load your save</h2>
-<p>Track all 4,356 variants across Tetramon, Destiny and Ascension.<br>See which boxes hold the cards you're missing.</p>
+<p>Track all 4,356 variants across Tetramon, Destiny and Ascension.<br>Explore your shop, achievements and daily reports.</p>
 <button class="load" id="choose">Choose a JSON file</button>
 <p>or drop a save anywhere on this page</p>
 <p class="note">Your save stays in this browser tab. Nothing is uploaded or saved by Card Atlas.</p>
@@ -74,6 +93,13 @@ progress{width:100%;height:10px;accent-color:#198474}
 </div>
 <noscript>Enable JavaScript to read your save locally.</noscript>
 <div id="results" hidden>
+<div class="tabs" role="tablist" aria-label="Save viewer">
+<button role="tab" id="collectionTab" aria-controls="collectionPanel" aria-selected="true">Collection</button>
+<button role="tab" id="shopTab" aria-controls="shopPanel" aria-selected="false" tabindex="-1">Shop</button>
+<button role="tab" id="achievementsTab" aria-controls="achievementsPanel" aria-selected="false" tabindex="-1">Achievements</button>
+<button role="tab" id="historyTab" aria-controls="historyPanel" aria-selected="false" tabindex="-1">Shop History</button>
+</div>
+<div id="collectionPanel" role="tabpanel" aria-labelledby="collectionTab">
 <nav><h2>Series &amp; boxes</h2><div><button id="ever">Ever collected</button> <button id="now">In binder</button></div></nav>
 <div id="overview" class="grid"></div>
 <section id="detail"><div class="line"><h2 id="title"></h2><b id="count"></b></div>
@@ -85,14 +111,27 @@ progress{width:100%;height:10px;accent-color:#198474}
 <label><input type=checkbox id="gaps"> Only incomplete rows</label></div>
 <p class="note">Numbers show binder copies. ✓ previously collected, none in binder. Dash means missing in this view. Purple columns are foils.</p>
 <div class="scroll"><table id="matrix"></table></div></section>
-<section aria-labelledby="shopTitle">
+</div>
+<section id="shopPanel" role="tabpanel" aria-labelledby="shopTab" tabindex="0" hidden>
 <h2 id="shopTitle">Shop overview</h2>
 <div id="shop"></div>
 </section>
-<section aria-labelledby="achievementTitle">
+<section id="achievementsPanel" role="tabpanel" aria-labelledby="achievementsTab" tabindex="0" hidden>
 <div class="line"><h2 id="achievementTitle">Unearned achievements</h2><b id="achievementCount"></b></div>
-<p class="note">Based on this save's unlocks. Steam account progress can differ. Measurable goals appear closest to completion first.</p>
+<p class="scope"><b>This save only.</b> Card Atlas reads unlocks and counters from the loaded file. If you made 500 manual checkouts here and 600 in another save, this tracker shows 500 of 1,000. Your Steam achievements may differ.</p>
 <div class="grid" id="goals"></div>
+</section>
+<section id="historyPanel" role="tabpanel" aria-labelledby="historyTab" hidden>
+<div class="line"><h2>Shop History</h2>
+<label>Show <select id="range"><option value="5">Last 5 days</option><option value="10">Last 10 days</option><option value="30">Last 30 days</option></select></label></div>
+<p id="rangeNote" class="note"></p>
+<div id="reports">
+<div class="metrics" id="metrics" role="group" aria-label="Period totals and chart selection"></div>
+<article><div class="line"><h2 id="chartTitle"></h2><small>Select a total above to change the chart.</small></div>
+<div id="chart"></div></article>
+<div class="scroll" id="daily" tabindex="0" role="region" aria-label="Daily reports"></div>
+<p class="note">Revenue includes item sales, single-card sales and table fees. Profit subtracts supplies, upgrades, wages, rent and bills. A dash means the report lacks that figure.</p>
+</div>
 </section>
 </div>
 <details><summary>How to load a save and read the totals</summary>
@@ -104,6 +143,25 @@ progress{width:100%;height:10px;accent-color:#198474}
 <script>
 const $=id=>document.getElementById(id), names=['Tetramon','Destiny','Ascension'], tiers=['Common','Rare','Epic','Legendary'], boxes=['Basic · Blue','Rare · Orange','Epic · Purple','Legendary · Red','Ascension · All rarities'],colors=['#3686de','#e68a17','#9360d4','#df5151','#1b9883'], borders=['Base','1st','Silver','Gold','EX','Full art'],fmt=n=>n.toLocaleString('en-US')
 let save,mode=1,request=0
+const tabs=['collection','shop','achievements','history']
+function selectTab(index,focus=false){
+ tabs.forEach((id,i)=>{
+  const tab=$(id+'Tab')
+  tab.setAttribute('aria-selected',i===index)
+  tab.tabIndex=i===index?0:-1
+  $(id+'Panel').hidden=i!==index
+ })
+ $('collectionTotals').hidden=index!==0
+ if(focus)$(tabs[index]+'Tab').focus()
+}
+tabs.forEach((id,i)=>{
+ const tab=$(id+'Tab')
+ tab.onclick=()=>selectTab(i)
+ tab.onkeydown=e=>{
+  const target={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key]
+  if(Number.isInteger(target)){e.preventDefault();selectTab(target,true)}
+ }
+})
 const rows=monsters.map(([name,r],i)=>({name,r,i})),cols=Array.from({length:12},(_,i)=>i)
 function stats(s,list,cc=cols){
  let got=0,max=list.length*cc.length
@@ -178,6 +236,55 @@ document.ondrop=e=>{
  if(e.dataTransfer.files.length===1)return loadSave(e.dataTransfer.files[0])
  $('error').textContent='Drop one JSON save at a time.'
 }
+// Keep vanilla eligibility separate from the comparison including display cases.
+function collectionProgress(a){
+ const groups=new Map(), extra=new Set()
+ function add(index,grade,type,display){
+  if(!Number.isInteger(index)||index<0||!Number.isInteger(grade)||grade<1||grade>10)return
+  if(!groups.has(index))groups.set(index,{index,types:new Set(),eligible:new Set(),all:new Set()})
+  const group=groups.get(index)
+  group.types.add(type)
+  group.all.add(grade)
+  if(!display)group.eligible.add(grade)
+ }
+ const inventory=a.m_GradedCardInventoryList
+ if(Array.isArray(inventory))for(const c of inventory)add(c?.cardSaveIndex,c?.amount,c?.expansionType,false)
+ if(Array.isArray(a.m_HoldCardDataList))for(const c of a.m_HoldCardDataList){
+  if(c?.monsterType)add(cardIndex(c),c.cardGrade,c.expansionType,false)
+ }
+ if(Array.isArray(a.m_CardShelfSaveDataList))for(const shelf of a.m_CardShelfSaveDataList){
+  if(!displayWeights[shelf?.objectType]||!Array.isArray(shelf.cardDataList))continue
+  for(const c of shelf.cardDataList){
+   if(!c?.monsterType)continue
+   const index=cardIndex(c)
+   if(c.cardGrade===0){
+    // Ghost ownership and market price use opposite list suffixes.
+    const set=['','Destiny',c.isDestiny?'GhostBlack':'Ghost','Megabot','FantasyRPG','CatJob',null,'Ascension'][c.expansionType]
+    if(typeof set==='string'&&a['m_CardCollectedList'+set]?.[index]===0)extra.add(set+':'+index)
+   }else add(index,c.cardGrade,c.expansionType,true)
+  }
+ }
+ const sets=[...groups.values()].sort((x,y)=>y.all.size-x.all.size||y.eligible.size-x.eligible.size||x.index-y.index)
+ const best=sets[0]
+ const eligible=Array.isArray(inventory)?sets.reduce((n,g)=>Math.max(n,g.eligible.size),0):null
+ let task='Collect grades 1 through 10 of the same card.'
+ if(best&&eligible!==null){
+  const {index,types,all}=best
+  const monster=monsters[Math.floor(index/12)]
+  const series={0:'Tetramon',1:'Destiny',7:'Ascension'}
+  const label=monster&&[...types].every(t=>Number.isInteger(t)&&series[t])
+   ?[...types].map(t=>series[t]).join(' / ')+' '+monster[0]+' · '+borders[index%6]+(index%12>=6?' foil':'')
+   :'Card slot '+index
+  const grades=Array.from({length:10},(_,i)=>i+1)
+  const missing=grades.filter(n=>!all.has(n))
+  const displayOnly=grades.filter(n=>all.has(n)&&!best.eligible.has(n))
+  task+=`<br><b>${label}</b><br>Collection including displays · ${all.size} / 10`
+  if(missing.length)task+='<br>Missing grades · '+missing.join(', ')
+  if(displayOnly.length)task+='<br>Only on display · '+displayOnly.join(', ')+'. Return these grades to your binder for the game to count them.'
+  if(eligible>best.eligible.size)task+='<br>This set has '+best.eligible.size+' eligible grades. Another set leads in the game.'
+ }
+ return {extra:extra.size,eligible,task}
+}
 // Build 26358084. AchievementManager.cs:359–374 indexes the scene's
 // m_AchievementSringList, not EAchievementID. Ignore reserved save slots.
 function achievementProgress(a){
@@ -197,13 +304,16 @@ function achievementProgress(a){
  function goal(id,name,task,value,target){
   if(flags[id])return
   const ratio=valid(value)&&target?Math.min(1,value/target):-1
-  remaining.push({name,task,value,target,ratio})
+  const showEligibility=id===44||(collection.extra>0&&[29,30,31,32,47].includes(id))
+  remaining.push({name,task,value,target,ratio,showEligibility})
  }
  function series(start,names,targets,value,task){
   names.forEach((name,i)=>goal(start+i,name,task(fmt(targets[i])),value,targets[i]))
  }
  const level=valid(a.m_ShopLevel)?a.m_ShopLevel+1:null
- const collector=n=>'Keep '+n+' distinct variants in your binder across all sets, including Ghost.'
+ const collection=collectionProgress(a)
+ const collector=n=>'Keep '+n+' distinct variants in your binder across all sets, including Ghost.'+
+  (album!==null&&collection.extra?'<br>Including displays · '+fmt(album+collection.extra)+' / '+n+'<br>'+fmt(collection.extra)+(collection.extra===1?' variant':' variants')+' only on display. The game counts binder copies only.':'')
  const packs=n=>'Open '+n+' card packs.'
  const gems=n=>'Obtain '+n+' Gem Mint cards.'
  const licenses=['Basic Card Box','Rare Card Pack','Epic Card Pack','Legendary Card Pack','Destiny Basic Pack','Destiny Rare Pack','Destiny Epic Pack','Destiny Legendary Pack']
@@ -224,20 +334,7 @@ function achievementProgress(a){
  series(40,['Grading Apprentice','Grading Prodigy','Grading Master'],[10,100,500],report.gemMintCardObtained,gems)
  goal(43,'Graded Gold','Sell a graded card for at least $100,000.')
  // AchievementManager.cs:231–279 groups grades by save index across series.
- const sets=new Map()
- const inventory=a.m_GradedCardInventoryList
- if(Array.isArray(inventory)){
-  for(const entry of inventory){
-   if(!valid(entry?.cardSaveIndex)||!valid(entry.amount)||entry.amount<1||entry.amount>10)continue
-   if(!sets.has(entry.cardSaveIndex))sets.set(entry.cardSaveIndex,new Set())
-   sets.get(entry.cardSaveIndex).add(entry.amount)
-  }
- }
- const best=[...sets.values()].sort((x,y)=>y.size-x.size)[0]||new Set()
- const missing=Array.from({length:10},(_,i)=>i+1).filter(n=>!best.has(n))
- const hint=best.size&&missing.length?' Best stored set still needs grades '+missing.join(', ')+'.':''
- goal(44,'Obsessed With Grades','Collect grades 1 through 10 of the same card.'+hint,
-  Array.isArray(inventory)&&!a.m_HoldCardDataList?.length?best.size:null,10)
+ goal(44,'Obsessed With Grades',collection.task,collection.eligible,10)
  goal(45,'Ascension Card Pack','Unlock the Ascension pack license.')
  goal(46,'Limitless Pull','Pull a borderless Ascension full art foil.')
  goal(47,'Card Master',collector('4,000'),album,4000)
@@ -249,7 +346,8 @@ function achievementProgress(a){
 function showAchievements(goals){
  $('achievementCount').textContent=goals? (50-goals.length)+' / 50 earned · '+goals.length+' left':''
  $('goals').innerHTML=!goals?'Achievement data unavailable in this save.':!goals.length?'All 50 achievements earned.':goals.map(g=>{
-  const meter=g.ratio<0?'':`<div class="line"><b>${fmt(g.value)} / ${fmt(g.target)}</b><small>${g.value>=g.target?'Awaiting unlock':fmt(g.target-g.value)+' to go'}</small></div>
+  const prefix=g.showEligibility?'Achievement eligible · ':''
+  const meter=g.ratio<0?'':`<div class="line"><b>${prefix}${fmt(g.value)} / ${fmt(g.target)}</b><small>${g.value>=g.target?'Awaiting unlock':fmt(g.target-g.value)+' to go'}</small></div>
   <progress aria-label="${g.name}" value="${g.ratio}" max="1"></progress>`
   return `<article><h3>${g.name}</h3><p>${g.task}</p>${meter}</article>`
  }).join('')
@@ -267,15 +365,21 @@ function roundEven(x){
  const floor=Math.floor(x)
  return x-floor===.5?floor+floor%2:Math.round(x)
 }
-// MarketPrice.cs:14–41 and CPlayerData.cs:843–859,1525–1560.
+// CPlayerData.cs:843–859
+function cardIndex(c){
+ const type=c.expansionType
+ const row=type===2?ghostOrder.indexOf(c.monsterType):c.monsterType-[1,1,0,1000,2000,3000,0,1][type]
+ const stride=type===2?1:6
+ if(!Number.isInteger(row)||row<0||!Number.isInteger(c.borderType)||c.borderType<0||c.borderType>=stride)return NaN
+ return row*stride*2+c.borderType+(c.isFoil?stride:0)
+}
+// MarketPrice.cs:14–41 and CPlayerData.cs:1525–1560.
 function displayPrice(a,c){
  if(c?.monsterType===0)return 0
  const type=c?.expansionType, grade=c?.cardGrade
  const suffix=['','Destiny',c?.isDestiny?'Ghost':'GhostBlack','Megabot','FantasyRPG','CatJob',null,'Ascension'][type]
  if(typeof suffix!=='string'||!Number.isInteger(grade)||grade<0||grade>10)return NaN
- const row=type===2?ghostOrder.indexOf(c.monsterType):c.monsterType-[1,1,0,1000,2000,3000,0,1][type]
- const stride=type===2?1:6
- const index=row*stride*2+c.borderType+(c.isFoil?stride:0)
+ const index=cardIndex(c)
  const price=a['m_GenCardMarketPriceList'+suffix]?.[index]
  const factors=a.m_GenGradedCardPriceMultiplierList
  const multiplier=grade?factors?.[(index*10+grade-1)%factors.length]:1
@@ -361,19 +465,79 @@ function shopOverview(a){
  <progress aria-label="Decoration points" max="20" value="${Math.min(20,points)}"></progress>
  <p class="note">${points.toFixed(3)} points before rounding. ${bonus===20?'Maximum bonus reached.':'Aim above '+(bonus+.5).toFixed(1)+' points for another customer.'}</p></article>`)
 }
+// EndOfDayReportScreen.cs:59,75–115. Only closed reports are archived.
+const metrics=['Customers','Revenue','Profit','Packs opened']
+let metric=0
+function pastReports(a){
+ if(!Array.isArray(a.m_GameReportDataCollectPastList)||a.m_CurrentDay<1)return []
+ const past=a.m_GameReportDataCollectPastList.slice(-Math.min(30,a.m_CurrentDay))
+ return past.map((r,i)=>{
+  const read=k=>Number.isFinite(r?.[k])?r[k]:NaN
+  const items=read('totalItemEarning'),cards=read('totalCardEarning'),tables=read('totalPlayTableEarning')
+  const revenue=items+cards+tables
+  const profit=['supplyCost','upgradeCost','employeeCost','rentCost','billCost'].reduce((sum,k)=>sum+read(k),revenue)
+  return {day:a.m_CurrentDay-past.length+1+i,
+   values:[read('customerVisited'),revenue,profit,read('cardPackOpened')],
+   checkouts:read('checkoutCount'),units:read('itemAmountSold'),singles:read('cardAmountSold'),items,cards,tables}
+ })
+}
+function figure(n,currency=false){
+ if(!Number.isFinite(n))return '—'
+ return currency?n.toLocaleString('en-US',{style:'currency',currency:'USD'}):fmt(n)
+}
+function renderHistory(){
+ const days=save.reports.slice(-(Number($('range').value)||5))
+ $('reports').hidden=!days.length
+ $('range').disabled=!days.length
+ $('rangeNote').textContent=days.length?
+  `Completed reports · Day ${days[0].day} to Day ${days[days.length-1].day}. The current day is excluded.`:
+  'No completed daily reports are available in this save.'
+ if(!days.length){
+  for(const id of ['metrics','chart','daily'])$(id).innerHTML=''
+  return
+ }
+ $('metrics').innerHTML=metrics.map((label,i)=>{
+  const sum=days.reduce((s,d)=>s+d.values[i],0)
+  return `<button id="metric${i}" aria-pressed="${i===metric}">${label}<b>${figure(sum,i===1||i===2)}</b></button>`
+ }).join('')
+ metrics.forEach((_,i)=>$('metric'+i).onclick=()=>{
+  metric=i
+  renderHistory()
+  $('metric'+i).focus()
+ })
+ $('chartTitle').textContent=metrics[metric]+' by day'
+ const values=days.map(d=>d.values[metric]).filter(Number.isFinite)
+ const low=Math.min(0,...values),high=Math.max(0,...values),span=high-low||1
+ $('chart').innerHTML=days.map(d=>{
+  const v=d.values[metric],num=Number.isFinite(v)?v:0
+  const left=(Math.min(0,num)-low)/span*100
+  return `<div class="barRow"><span>Day ${d.day}</span><div><i style="margin-left:${left}%;width:${Math.abs(num)/span*100}%;background:${num<0?'#c65a3d':'#198474'}"></i></div><b>${figure(v,metric===1||metric===2)}</b></div>`
+ }).join('')
+ const headings=['Day','Customers','Checkouts','Items sold','Cards sold','Packs opened','Item sales','Card sales','Table fees','Revenue','Profit']
+ $('daily').innerHTML='<table><thead><tr>'+headings.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+  [...days].reverse().map(d=>{
+   const [customers,revenue,profit,packs]=d.values
+   const cells=[customers,d.checkouts,d.units,d.singles,packs,d.items,d.cards,d.tables,revenue,profit]
+   return '<tr><th scope="row">'+d.day+'</th>'+cells.map((n,i)=>'<td class="'+(n<0?'loss':'')+'">'+figure(n,i>=5)+'</td>').join('')+'</tr>'
+  }).join('')+'</tbody></table>'
+}
+$('range').onchange=renderHistory
+function collectionData(a){
+ if(!Number.isSafeInteger(a.m_CurrentDay)||a.m_CurrentDay<0)throw Error()
+ return ['','Destiny','Ascension'].map(k=>['m_CardCollectedList','m_IsCardCollectedList'].map((key,j)=>{
+  const v=a[key+k]
+  if(!Array.isArray(v)||v.length<1452||v.slice(1452).some(Boolean)||!v.every(x=>j?typeof x==='boolean':Number.isSafeInteger(x)&&x>=0))throw Error()
+  return v.slice(0,1452)
+ }))
+}
 async function loadSave(file){
  const id=++request
  $('error').textContent='Reading save…'
  try{
  let a=JSON.parse(await file.text())
  if(id!==request)return
- if(!Number.isSafeInteger(a.m_CurrentDay))throw Error()
- let data=['','Destiny','Ascension'].map(k=>['m_CardCollectedList','m_IsCardCollectedList'].map((key,j)=>{
- let v=a[key+k]
- if(!Array.isArray(v)||v.length<1452||v.slice(1452).some(Boolean)||!v.every(x=>j?typeof x==='boolean':Number.isSafeInteger(x)&&x>=0))throw Error()
- return v.slice(0,1452)
- }))
- save={data,day:a.m_CurrentDay,name:file.name,goals:achievementProgress(a),shop:shopOverview(a)}
+ const data=collectionData(a)
+ save={data,day:a.m_CurrentDay+1,name:file.name,goals:achievementProgress(a),shop:shopOverview(a),reports:pastReports(a)}
  }catch{
   if(id===request)$('error').textContent='Choose a compatible savedGames_Release JSON file.'+(save?' Your previous collection is still shown.':'')
   return
@@ -381,6 +545,7 @@ async function loadSave(file){
  $('error').textContent=''
  $('landing').hidden=$('location').hidden=true
  $('results').hidden=$('open').hidden=false
+ renderHistory()
  showAchievements(save.goals)
  $('shop').innerHTML=save.shop
  render()
